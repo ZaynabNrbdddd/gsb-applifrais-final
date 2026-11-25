@@ -7,6 +7,7 @@ import Layout from "./components/Layout";
 import Liste from "./components/Liste";
 import Detail from "./components/Detail";
 import NotFound from "./components/NotFound";
+import Stats from "./components/Stats";
 
 // garde : pas de jeton → on renvoie au login
 function Privee({ children }) {
@@ -27,6 +28,7 @@ createRoot(document.getElementById("root")).render(
       >
         <Route path="/" element={<Liste />} />
         <Route path="/fiches/:id" element={<Detail />} />
+        <Route path="/stats" element={<Stats />} />
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>

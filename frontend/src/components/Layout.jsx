@@ -8,6 +8,7 @@ export default function Layout() {
     <>
       <header className="barre">
         <Link to="/">GSB AppliFrais</Link>
+        {v?.role === "comptable" && <Link to="/stats">Statistiques</Link>}
         <span>
           {v?.prenom} {v?.nom} — {v?.role}
         </span>

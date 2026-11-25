@@ -89,3 +89,7 @@ export const FichesAPI = {
   justificatif: (id, cle) =>
     http(`/fiches/${id}/justificatif?cle=${encodeURIComponent(cle)}`),
 };
+
+export const StatsAPI = {
+  parType: () => http("/stats/par-type"),
+};
