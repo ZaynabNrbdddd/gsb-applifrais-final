@@ -44,7 +44,7 @@ export default function Liste() {
       {erreur && <div className="banniere-erreur">{erreur}</div>}
 
       {role === "visiteur" && (
-        <form onSubmit={creer}>
+        <form className="ligne-form" onSubmit={creer}>
           <input
             placeholder="2026-06"
             value={mois}
@@ -61,7 +61,7 @@ export default function Liste() {
             {role === "comptable" && <th>Visiteur</th>}
             <th>État</th>
             <th>Total</th>
-            <th></th>
+            <th>Action</th>
           </tr>
         </thead>
         <tbody>
@@ -73,7 +73,7 @@ export default function Liste() {
                   {f.visiteur?.prenom} {f.visiteur?.nom}
                 </td>
               )}
-              <td>{ETAT[f.etat]}</td>
+              <td className={`etat etat-${f.etat}`}>{ETAT[f.etat]}</td>
               <td>{f.total?.toFixed(2)} €</td>
               <td>
                 <Link to={`/fiches/${f._id}`}>Ouvrir</Link>

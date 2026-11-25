@@ -1,111 +1,551 @@
+/* =========================================================
+   GSB AppliFrais — feuille de style unique
+   Couleurs reprises du guide : violet principal, accent turquoise
+   ========================================================= */
+
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
+  --violet: #6a2c9c; /* boutons, titres, en-têtes de tableau */
+  --violet-fonce: #5b2d8e; /* barre du haut */
+  --violet-clair: #8b5cd6; /* bouton secondaire */
+  --lilas: #f3effa; /* fond des pages */
+  --lilas-ligne: #f8f5fc; /* lignes paires des tableaux */
+  --bordure: #dcd2ef;
+  --turquoise: #5eddbe; /* accent : scanner un reçu, lecture fiable */
+  --turquoise-fond: #edfaf5;
+  --vert: #1f9d74; /* Validée, bouton Valider */
+  --orange: #d97a1e; /* Clôturée, champ à vérifier */
+  --orange-fond: #fdf4ea;
+  --rouge: #c62828; /* erreurs */
+  --rouge-fond: #fdecec;
+  --texte: #1f1a2b;
+  --texte-doux: #6f6880;
+  --blanc: #fff;
 
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
+  --rayon: 10px;
+  --police: system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --police-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
 }
 
 body {
   margin: 0;
-}
-
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+  min-height: 100vh;
+  background: var(--lilas);
+  color: var(--texte);
+  font: 16px/1.5 var(--police);
 }
 
 h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
+h2,
+h3 {
+  color: var(--violet);
+  line-height: 1.25;
+  margin: 0 0 0.6rem;
 }
 
 h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+  font-size: 1.75rem;
 }
+
 h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+  font-size: 1.05rem;
+  margin-top: 1.5rem;
 }
-p {
+
+h3 {
+  font-size: 1rem;
+}
+
+a {
+  color: var(--violet);
+}
+
+/* ---------- champs et boutons ---------- */
+
+input {
+  font: inherit;
+  padding: 0.55rem 0.75rem;
+  border: 1.5px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--blanc);
+  color: var(--texte);
+  min-width: 0;
+}
+
+input:focus {
+  outline: none;
+  border-color: var(--violet);
+  box-shadow: 0 0 0 3px rgba(106, 44, 156, 0.15);
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background: var(--violet);
+  color: var(--blanc);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+button:hover {
+  background: var(--violet-fonce);
+}
+
+.btn-secondaire {
+  background: var(--violet-clair);
+  padding: 0.4rem 1.1rem;
+  font-size: 0.9rem;
+}
+
+.btn-secondaire:hover {
+  background: var(--violet);
+}
+
+.btn-petit {
+  padding: 0.45rem 0.8rem;
+  font-size: 0.9rem;
+  white-space: nowrap;
+}
+
+.btn-grand {
+  margin-top: 1.75rem;
+  padding: 0.85rem 1.75rem;
+  font-size: 1.05rem;
+}
+
+.btn-valider {
+  background: var(--vert);
+}
+
+.btn-valider:hover {
+  background: #17805e;
+}
+
+.btn-lien {
+  padding: 0;
+  background: none;
+  color: var(--violet);
+  font-weight: 600;
+  text-decoration: underline;
+  white-space: nowrap;
+}
+
+.btn-lien:hover {
+  background: none;
+  color: var(--violet-fonce);
+}
+
+/* ---------- messages ---------- */
+
+.erreur {
+  color: var(--rouge);
+  font-size: 0.9rem;
+  margin: 0.5rem 0;
+}
+
+.banniere-erreur {
+  background: var(--rouge-fond);
+  color: var(--rouge);
+  border-left: 4px solid var(--rouge);
+  border-radius: 6px;
+  padding: 0.7rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.note {
+  color: var(--texte-doux);
+  font-size: 0.875rem;
+}
+
+/* ---------- écran 1 : connexion ---------- */
+
+.page-login {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+}
+
+.login {
+  width: 100%;
+  max-width: 400px;
+  background: var(--blanc);
+  border: 2px solid var(--bordure);
+  border-radius: 14px;
+  padding: 2.25rem 2.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 8px 24px rgba(91, 45, 142, 0.08);
+}
+
+.login h1 {
+  text-align: center;
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.login label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  color: var(--texte-doux);
+}
+
+.login button {
+  margin-top: 0.5rem;
+  padding: 0.75rem;
+}
+
+/* ---------- barre du haut (Layout) ---------- */
+
+.barre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  background: var(--violet-fonce);
+  color: var(--blanc);
+  padding: 0.9rem 2rem;
+}
+
+.barre a {
+  color: var(--blanc);
+  text-decoration: none;
+}
+
+.barre .marque {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.barre-droite {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.25rem;
+}
+
+.barre-droite a {
+  font-weight: 600;
+  border-bottom: 2px solid var(--turquoise);
+}
+
+.utilisateur {
+  color: #e4daf5;
+  font-size: 0.9rem;
+}
+
+.btn-barre {
+  background: var(--violet-clair);
+  padding: 0.35rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+.btn-barre:hover {
+  background: #9d74e0;
+}
+
+.contenu {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* ---------- écrans 2 et 4 : listes de fiches ---------- */
+
+.ligne-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0 0 1.5rem;
+}
+
+.contenu > div > .ligne-form input {
+  width: 190px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--blanc);
+  border: 1px solid var(--bordure);
+  margin-top: 0.5rem;
+}
+
+th {
+  background: var(--violet);
+  color: var(--blanc);
+  text-align: left;
+  font-weight: 600;
+  padding: 0.7rem 1.1rem;
+}
+
+td {
+  padding: 0.75rem 1.1rem;
+  border-top: 1px solid #ebe5f5;
+}
+
+tbody tr:nth-child(even) {
+  background: var(--lilas-ligne);
+}
+
+.nombre {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* couleur de l'état, comme sur les maquettes */
+.etat-CR {
+  color: var(--violet);
+}
+
+.etat-CL {
+  color: var(--orange);
+}
+
+.etat-VA,
+.etat-MP,
+.etat-RB {
+  color: var(--vert);
+}
+
+/* ---------- écran 3 : détail d'une fiche ---------- */
+
+.sous-titre {
+  color: var(--texte-doux);
+  margin: 0 0 0.5rem;
+}
+
+.colonnes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 2rem;
+  align-items: start;
+}
+
+.carte {
+  background: var(--blanc);
+  border: 2px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 1rem 1.25rem;
+}
+
+.lignes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lignes li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0;
+}
+
+.lignes li + li {
+  border-top: 1px dashed #ebe5f5;
+}
+
+.forfait {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ligne-forfait {
+  display: grid;
+  grid-template-columns: 1fr 90px 52px;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.ligne-forfait input {
+  padding: 0.35rem 0.5rem;
+  text-align: right;
+}
+
+.unite {
+  color: var(--texte-doux);
+  font-size: 0.85rem;
+}
+
+.forfait button {
+  align-self: flex-end;
+  margin-top: 0.4rem;
+}
+
+.carte .ligne-form {
+  margin: 0.9rem 0 0;
+}
+
+.carte .ligne-form input {
+  flex: 1 1 80px;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.9rem;
+}
+
+/* ---------- écran 5 : scanner un reçu ---------- */
+
+.scan {
+  margin-top: 0.75rem;
+}
+
+.btn-scan {
+  display: inline-block;
+  background: var(--turquoise);
+  color: #0f3d33;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.45rem 1.3rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-scan:hover {
+  background: #4fd0b1;
+}
+
+.btn-scan.desactive {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.scan-resultat {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--lilas);
+  border-radius: var(--rayon);
+}
+
+.apercu {
+  flex: 0 1 150px;
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.apercu figcaption {
+  color: var(--texte-doux);
+  font-size: 0.8rem;
+  margin-bottom: 0.3rem;
 }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.apercu img {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  background: var(--blanc);
+  border: 2px solid var(--bordure);
+  border-radius: 8px;
+}
+
+.proposition {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  background: var(--blanc);
+  border: 2px solid var(--bordure);
+  border-radius: var(--rayon);
+  padding: 1rem;
+}
+
+.proposition h3,
+.proposition .note {
+  margin: 0;
+}
+
+.proposition label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.3rem 0.6rem;
+  border: 2px solid;
+  border-radius: 8px;
+  font-size: 0.85rem;
+}
+
+.proposition label input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 0.3rem;
+}
+
+.proposition label input:focus {
+  box-shadow: none;
+}
+
+.champ-sur {
+  border-color: var(--turquoise) !important;
+  background: var(--turquoise-fond);
+}
+
+.champ-a-verifier {
+  border-color: #f0b46e !important;
+  background: var(--orange-fond);
+}
+
+.proposition button {
+  align-self: flex-start;
+  margin-top: 0.3rem;
+}
+
+/* ---------- téléphone ---------- */
+
+@media (max-width: 760px) {
+  .barre {
+    padding: 0.8rem 1rem;
+  }
+
+  .contenu {
+    padding: 1.25rem 1rem;
+  }
+
+  h1 {
+    font-size: 1.4rem;
+  }
+
+  .colonnes {
+    grid-template-columns: 1fr;
+  }
+
+  .contenu > div > .ligne-form input {
+    flex: 1;
+    width: auto;
+  }
+
+  /* le tableau défile horizontalement au lieu de déborder */
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  th,
+  td {
+    padding: 0.6rem 0.8rem;
+  }
+
+  .btn-grand {
+    width: 100%;
+  }
+
+  .login {
+    padding: 1.75rem 1.25rem;
+  }
 }

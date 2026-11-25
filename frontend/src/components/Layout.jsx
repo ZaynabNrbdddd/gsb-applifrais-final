@@ -7,15 +7,17 @@ export default function Layout() {
   return (
     <>
       <header className="barre">
-        <Link to="/">GSB AppliFrais</Link>
-        {v?.role === "comptable" && <Link to="/stats">Statistiques</Link>}
-        <span>
-          {v?.prenom} {v?.nom} — {v?.role}
-        </span>
-        <button onClick={logout}>Déconnexion</button>
+        <Link to="/" className="marque">GSB AppliFrais</Link>
+        <nav className="barre-droite">
+          {v?.role === "comptable" && <Link to="/stats">Statistiques</Link>}
+          <span className="utilisateur">
+            {v?.prenom} {v?.nom} · {v?.role}
+          </span>
+          <button className="btn-barre" onClick={logout}>Déconnexion</button>
+        </nav>
       </header>
 
-      <main>
+      <main className="contenu">
         <Outlet />
       </main>
     </>

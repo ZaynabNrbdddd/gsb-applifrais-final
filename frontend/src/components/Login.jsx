@@ -22,26 +22,28 @@ export default function Login() {
   }
 
   return (
-    <form className="login" onSubmit={soumettre}>
-      <h1>GSB AppliFrais</h1>
+    <div className="page-login">
+      <form className="login" onSubmit={soumettre}>
+        <h1>GSB AppliFrais</h1>
 
-      <label>
-        Email
-        <input value={email} onChange={(e) => setEmail(e.target.value)} />
-      </label>
+        <label>
+          Email
+          <input value={email} onChange={(e) => setEmail(e.target.value)} />
+        </label>
 
-      <label>
-        Mot de passe
-        <input
-          type="password"
-          value={password}
-          onChange={(e) => setPassword(e.target.value)}
-        />
-      </label>
+        <label>
+          Mot de passe
+          <input
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
+        </label>
 
-      {erreur && <p className="erreur">{erreur}</p>}
+        {erreur && <p className="erreur">{erreur}</p>}
 
-      <button>Se connecter</button>
-    </form>
+        <button>Se connecter</button>
+      </form>
+    </div>
   );
 }
