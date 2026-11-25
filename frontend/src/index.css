@@ -300,6 +300,11 @@ tbody tr:nth-child(even) {
   background: var(--lilas-ligne);
 }
 
+td .btn-valider {
+  margin-left: 1rem;
+  padding: 0.3rem 0.9rem;
+}
+
 .nombre {
   text-align: right;
   font-variant-numeric: tabular-nums;

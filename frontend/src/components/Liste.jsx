@@ -37,6 +37,15 @@ export default function Liste() {
     }
   }
 
+  async function valider(id) {
+    try {
+      await FichesAPI.valider(id); // PUT /fiches/:id/valider (comptable)
+      charger(); // recharge la liste
+    } catch (err) {
+      setErreur(err.message); // ex. 409 si la fiche n'est plus clôturée
+    }
+  }
+
   return (
     <div>
       <h1>{role === "comptable" ? "Toutes les fiches" : "Mes fiches"}</h1>
@@ -77,6 +86,11 @@ export default function Liste() {
               <td>{f.total?.toFixed(2)} €</td>
               <td>
                 <Link to={`/fiches/${f._id}`}>Ouvrir</Link>
+                {role === "comptable" && f.etat === "CL" && (
+                  <button className="btn-valider btn-petit" onClick={() => valider(f._id)}>
+                    Valider
+                  </button>
+                )}
               </td>
             </tr>
           ))}
