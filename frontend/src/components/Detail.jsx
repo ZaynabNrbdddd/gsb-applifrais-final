@@ -81,7 +81,7 @@ export default function Detail() {
   return (
     <div>
       <h1>
-        Fiche {fiche.mois} — {fiche.visiteur?.prenom} {fiche.visiteur?.nom}
+        Fiche {fiche.mois} de {fiche.visiteur?.prenom} {fiche.visiteur?.nom}
       </h1>
       <p className="sous-titre">
         État : <b className={`etat etat-${fiche.etat}`}>{ETAT[fiche.etat]}</b> · Total :{" "}

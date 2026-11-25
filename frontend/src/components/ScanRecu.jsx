@@ -46,7 +46,7 @@ export default function ScanRecu({ ficheId, onAjout }) {
   return (
     <div className="scan">
       <label className={enCours ? "btn-scan desactive" : "btn-scan"}>
-        📷 Scanner un reçu
+        Scanner un reçu
         <input type="file" accept="image/*" onChange={analyser} disabled={enCours} hidden />
       </label>
       {enCours && <p className="note">Lecture du reçu en cours…</p>}

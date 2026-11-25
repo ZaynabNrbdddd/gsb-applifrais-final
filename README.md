@@ -61,14 +61,14 @@ les attaques par force brute).
 ```
  Navigateur
  ┌──────────────────────────────┐
- │  React (Vite) — port 5173    │
+ │  React (Vite), port 5173     │
  │  Login, Liste, Detail,       │
  │  ScanRecu, Stats             │
  └──────────────┬───────────────┘
                 │  HTTP + JSON, jeton JWT dans l'en-tête Authorization
                 ▼
  ┌──────────────────────────────┐
- │  API Express — port 3000     │
+ │  API Express, port 3000      │
  │  routes → middlewares        │
  │  (requireAuth, requireRole)  │
  │  → contrôleurs → modèles     │
