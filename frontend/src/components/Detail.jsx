@@ -3,15 +3,32 @@ import { useParams } from "react-router-dom";
 import { FichesAPI, getVisiteur } from "../services/api";
 import ScanRecu from "./ScanRecu";
 
+// les 4 frais forfaitisés, dans l'ordre de la maquette
+const FORFAITS = [
+  { code: "KM", libelle: "Frais kilométrique", unite: "km" },
+  { code: "REP", libelle: "Repas", unite: "repas" },
+  { code: "NUI", libelle: "Nuitée", unite: "nuits" },
+  { code: "EF", libelle: "Forfait étape", unite: "jours" },
+];
+
 export default function Detail() {
   const { id } = useParams(); // l'id vient de l'URL /fiches/:id
   const [fiche, setFiche] = useState(null);
   const role = getVisiteur()?.role;
   const [ligne, setLigne] = useState({ date: "", libelle: "", montant: "" });
+  const [quantites, setQuantites] = useState({}); // { KM: 100, REP: 0, ... }
 
   function charger() {
     FichesAPI.lire(id)
-      .then(setFiche)
+      .then((f) => {
+        setFiche(f);
+        // pré-remplit les champs avec les quantités déjà enregistrées
+        const q = {};
+        FORFAITS.forEach(({ code }) => {
+          q[code] = f.lignesForfait.find((l) => l.codeType === code)?.quantite ?? 0;
+        });
+        setQuantites(q);
+      })
       .catch(() => {});
   }
 
@@ -36,6 +53,15 @@ export default function Detail() {
     setLigne({ date: "", libelle: "", montant: "" }); // on vide le formulaire
   }
 
+  function enregistrerForfait(e) {
+    e.preventDefault();
+    const lignes = FORFAITS.map(({ code }) => ({
+      codeType: code,
+      quantite: Number(quantites[code]) || 0,
+    }));
+    action(() => FichesAPI.forfait(id, lignes)); // PUT /fiches/:id/forfait, puis charger()
+  }
+
   function voirRecu(cle) {
     FichesAPI.justificatif(id, cle)
       .then((r) => window.open(r.url))
@@ -54,13 +80,31 @@ export default function Detail() {
       </p>
 
       <h2>Frais forfaitisés</h2>
-      <ul>
-        {fiche.lignesForfait.map((l, i) => (
-          <li key={i}>
-            {l.codeType} × {l.quantite}
-          </li>
-        ))}
-      </ul>
+      {fiche.etat === "CR" && role === "visiteur" ? (
+        <form onSubmit={enregistrerForfait}>
+          {FORFAITS.map(({ code, libelle, unite }) => (
+            <label key={code}>
+              {libelle}
+              <input
+                type="number"
+                min="0"
+                value={quantites[code] ?? 0}
+                onChange={(e) => setQuantites({ ...quantites, [code]: e.target.value })}
+              />
+              {unite}
+            </label>
+          ))}
+          <button>Enregistrer</button>
+        </form>
+      ) : (
+        <ul>
+          {fiche.lignesForfait.map((l, i) => (
+            <li key={i}>
+              {l.codeType} × {l.quantite}
+            </li>
+          ))}
+        </ul>
+      )}
 
       <h2>Frais hors forfait</h2>
       <ul>

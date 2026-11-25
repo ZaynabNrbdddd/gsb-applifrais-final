@@ -83,6 +83,36 @@ exports.ajouterLigne = asyncHandler(async (req, res) => {
   res.status(201).json(fiche);
 });
 
+// PUT /fiches/:id/forfait : le visiteur saisit les quantités forfaitisées
+exports.saisirForfait = asyncHandler(async (req, res) => {
+  assertId(req.params.id);
+
+  const lignes = z
+    .array(
+      z.object({
+        codeType: z.enum(["KM", "EF", "NUI", "REP"]),
+        quantite: z.coerce.number().min(0),
+      })
+    )
+    .parse(req.body);
+
+  const fiche = await Fiche.findById(req.params.id);
+  if (!fiche) {
+    throw new AppError("Fiche introuvable", 404);
+  }
+  if (String(fiche.visiteur) !== req.user.id) {
+    throw new AppError("Accès refusé", 403);
+  }
+  if (fiche.etat !== "CR") {
+    throw new AppError("Fiche non modifiable", 409);
+  }
+
+  fiche.lignesForfait = lignes; // remplace toutes les lignes forfait
+  await fiche.save();
+
+  res.json(fiche);
+});
+
 // PUT /fiches/:id/cloturer : le visiteur clôture SA fiche (section 4.2)
 exports.cloturer = asyncHandler(async (req, res) => {
   assertId(req.params.id);

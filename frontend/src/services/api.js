@@ -83,7 +83,9 @@ export const FichesAPI = {
     http("/fiches", { method: "POST", body: JSON.stringify({ mois }) }),
   ajouterLigne: (id, ligne) =>
     http(`/fiches/${id}/lignes`, { method: "POST", body: JSON.stringify(ligne) }),
-  cloturer: (id) => http(`/fiches/${id}/cloturer`, { method: "PUT" }),
+  forfait: (id, lignes) =>
+    http(`/fiches/${id}/forfait`, { method: "PUT", body: JSON.stringify(lignes) }),
+  cloturer: (id) =>http(`/fiches/${id}/cloturer`, { method: "PUT" }),
   valider: (id) => http(`/fiches/${id}/valider`, { method: "PUT" }),
   analyser: (id, fichier) => envoyerFichier(`/fiches/${id}/analyse`, fichier),
   justificatif: (id, cle) =>
