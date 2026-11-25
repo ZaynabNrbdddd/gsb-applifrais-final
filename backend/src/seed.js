@@ -24,7 +24,7 @@ async function seed() {
 
   // les comptes de test, tous avec le mot de passe gsb123
   const hash = await bcrypt.hash("gsb123", 12);
-  const [bunisset, cottet] = await Visiteur.insertMany([
+  const [bunisset, cottet, tusseau, lacombe] = await Visiteur.insertMany([
     { nom: "Bunisset", prenom: "Denis", email: "bunisset@gsb.fr", motDePasseHash: hash, role: "visiteur" },
     { nom: "Cottet", prenom: "Sylvain", email: "cottet@gsb.fr", motDePasseHash: hash, role: "visiteur" },
     { nom: "Tusseau", prenom: "Louis", email: "tusseau@gsb.fr", motDePasseHash: hash, role: "visiteur" },
@@ -48,6 +48,64 @@ async function seed() {
       lignesForfait: [{ codeType: "NUI", quantite: 2 }],
       lignesHorsForfait: [],
       historiqueEtats: [{ etat: "CR", par: cottet._id }],
+    },
+    {
+      visiteur: bunisset._id,
+      mois: "2026-06",
+      etat: "CR",
+      lignesForfait: [{ codeType: "KM", quantite: 100 }],
+      lignesHorsForfait: [{ date: new Date("2026-06-03"), libelle: "Péage A7", montant: 12.3 }],
+      historiqueEtats: [{ etat: "CR", par: bunisset._id }],
+    },
+    // fiches validées : elles alimentent les statistiques
+    {
+      visiteur: bunisset._id,
+      mois: "2026-04",
+      etat: "VA",
+      lignesForfait: [
+        { codeType: "KM", quantite: 450 },
+        { codeType: "REP", quantite: 10 },
+        { codeType: "NUI", quantite: 3 },
+        { codeType: "EF", quantite: 1 },
+      ],
+      lignesHorsForfait: [{ date: new Date("2026-04-08"), libelle: "Parking gare", montant: 18 }],
+      historiqueEtats: [
+        { etat: "CR", par: bunisset._id },
+        { etat: "CL", par: bunisset._id },
+        { etat: "VA", par: lacombe._id },
+      ],
+    },
+    {
+      visiteur: cottet._id,
+      mois: "2026-04",
+      etat: "VA",
+      lignesForfait: [
+        { codeType: "KM", quantite: 280 },
+        { codeType: "REP", quantite: 6 },
+        { codeType: "EF", quantite: 2 },
+      ],
+      lignesHorsForfait: [],
+      historiqueEtats: [
+        { etat: "CR", par: cottet._id },
+        { etat: "CL", par: cottet._id },
+        { etat: "VA", par: lacombe._id },
+      ],
+    },
+    {
+      visiteur: tusseau._id,
+      mois: "2026-03",
+      etat: "VA",
+      lignesForfait: [
+        { codeType: "KM", quantite: 620 },
+        { codeType: "NUI", quantite: 4 },
+        { codeType: "REP", quantite: 12 },
+      ],
+      lignesHorsForfait: [{ date: new Date("2026-03-19"), libelle: "Taxi Lyon", montant: 32.4 }],
+      historiqueEtats: [
+        { etat: "CR", par: tusseau._id },
+        { etat: "CL", par: tusseau._id },
+        { etat: "VA", par: lacombe._id },
+      ],
     },
   ]);
 
