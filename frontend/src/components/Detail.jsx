@@ -3,6 +3,14 @@ import { useParams } from "react-router-dom";
 import { FichesAPI, getVisiteur } from "../services/api";
 import ScanRecu from "./ScanRecu";
 
+const ETAT = {
+  CR: "Créée",
+  CL: "Clôturée",
+  VA: "Validée",
+  MP: "Mise en paiement",
+  RB: "Remboursée",
+};
+
 // les 4 frais forfaitisés, dans l'ordre de la maquette
 const FORFAITS = [
   { code: "KM", libelle: "Frais kilométrique", unite: "km" },
@@ -76,7 +84,7 @@ export default function Detail() {
         Fiche {fiche.mois} — {fiche.visiteur?.prenom} {fiche.visiteur?.nom}
       </h1>
       <p>
-        État : <b>{fiche.etat}</b> · Total : <b>{fiche.total?.toFixed(2)} €</b>
+        État : <b>{ETAT[fiche.etat]}</b> · Total : <b>{fiche.total?.toFixed(2)} €</b>
       </p>
 
       <h2>Frais forfaitisés</h2>
