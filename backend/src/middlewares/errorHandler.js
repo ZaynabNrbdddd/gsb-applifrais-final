@@ -1,6 +1,7 @@
 const { ZodError } = require("zod");
 
 module.exports = (err, req, res, next) => {
+  console.error("[Erreur API]", err.name, err.message, err.$metadata?.httpStatusCode ?? "");
   if (err instanceof ZodError) {
     return res.status(400).json({
       error: "Données invalides",

@@ -12,6 +12,6 @@ app.use(express.json()); // lire le corps JSON
 app.get("/api/health", (req, res) => res.json({ status: "ok" }));
 
 app.use("/api/v1", require("./routes")); // toute l'API versionnée
-app.use(require("./middlewares/ErrorHandler")); // dernier maillon
+app.use(require("./middlewares/errorHandler")); // dernier maillon
 
 module.exports = app;

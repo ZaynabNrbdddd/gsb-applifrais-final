@@ -14,5 +14,7 @@ router.get("/:id", ctrl.lire);
 router.post("/:id/lignes", requireRole("visiteur"), ctrl.ajouterLigne);
 router.put("/:id/cloturer", requireRole("visiteur"), ctrl.cloturer);
 router.put("/:id/valider", requireRole("comptable"), ctrl.valider);
+router.post("/:id/analyse", requireRole("visiteur"), upload.single("photo"), ocr.analyser);
+router.get("/:id/justificatif", ocr.justificatif);
 
 module.exports = router;

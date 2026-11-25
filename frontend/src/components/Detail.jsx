@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import { FichesAPI, getVisiteur } from "../services/api";
+import ScanRecu from "./ScanRecu";
 
 export default function Detail() {
   const { id } = useParams(); // l'id vient de l'URL /fiches/:id
@@ -21,8 +22,8 @@ export default function Detail() {
   async function action(promesse) {
     // factorise clôturer et valider
     try {
-      const maj = await promesse();
-      setFiche(maj);
+      await promesse();
+      charger(); // relit la fiche complète, nom du visiteur compris
     } catch (err) {
       alert(err.message); // ex. 409 si mauvais état
     }
@@ -30,9 +31,15 @@ export default function Detail() {
 
   async function ajouter(e) {
     e.preventDefault();
-    const maj = await FichesAPI.ajouterLigne(id, ligne); // POST /fiches/:id/lignes
-    setFiche(maj); // le total se met à jour tout seul
+    await FichesAPI.ajouterLigne(id, ligne); // POST /fiches/:id/lignes
+    charger(); // relit la fiche complète, total et nom du visiteur compris
     setLigne({ date: "", libelle: "", montant: "" }); // on vide le formulaire
+  }
+
+  function voirRecu(cle) {
+    FichesAPI.justificatif(id, cle)
+      .then((r) => window.open(r.url))
+      .catch((err) => alert(err.message));
   }
 
   if (!fiche) return <p>Chargement…</p>; // tant que l'API n'a pas répondu
@@ -59,7 +66,10 @@ export default function Detail() {
       <ul>
         {fiche.lignesHorsForfait.map((l) => (
           <li key={l._id}>
-            {new Date(l.date).toLocaleDateString()} — {l.libelle} — {l.montant} €
+            {new Date(l.date).toLocaleDateString()} — {l.libelle} — {l.montant} €{" "}
+            {l.justificatif && (
+              <button onClick={() => voirRecu(l.justificatif)}>Voir le reçu</button>
+            )}
           </li>
         ))}
       </ul>
@@ -84,6 +94,10 @@ export default function Detail() {
           />
           <button>+ Ajouter</button>
         </form>
+      )}
+
+      {fiche.etat === "CR" && role === "visiteur" && (
+        <ScanRecu ficheId={fiche._id} onAjout={charger} />
       )}
 
       {fiche.etat === "CR" && role === "visiteur" && (

@@ -35,7 +35,7 @@ async function http(path, options = {}) {
     ...options,
   });
 
-    if (res.status === 401 && token) {
+  if (res.status === 401 && token) {
     logout();
     throw new Error("Session expirée");
   }
@@ -43,6 +43,25 @@ async function http(path, options = {}) {
   if (!res.ok) {
     const b = await res.json().catch(() => ({}));
     throw new Error(b.error);
+  }
+
+  return res.json();
+}
+
+// --- envoi d'un fichier (photo de reçu) ---
+async function envoyerFichier(path, fichier) {
+  const form = new FormData();
+  form.append("photo", fichier);
+
+  const res = await fetch(`${API_URL}${path}`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${getToken()}` },
+    body: form,
+  });
+
+  if (!res.ok) {
+    const b = await res.json().catch(() => ({}));
+    throw new Error(b.error || `Erreur ${res.status} lors de l'envoi`);
   }
 
   return res.json();
@@ -66,4 +85,7 @@ export const FichesAPI = {
     http(`/fiches/${id}/lignes`, { method: "POST", body: JSON.stringify(ligne) }),
   cloturer: (id) => http(`/fiches/${id}/cloturer`, { method: "PUT" }),
   valider: (id) => http(`/fiches/${id}/valider`, { method: "PUT" }),
+  analyser: (id, fichier) => envoyerFichier(`/fiches/${id}/analyse`, fichier),
+  justificatif: (id, cle) =>
+    http(`/fiches/${id}/justificatif?cle=${encodeURIComponent(cle)}`),
 };
