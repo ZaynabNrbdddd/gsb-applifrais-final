@@ -13,6 +13,7 @@ const ETAT = {
 export default function Liste() {
   const [fiches, setFiches] = useState([]);
   const [erreur, setErreur] = useState(null);
+  const [succes, setSucces] = useState(null);
   const [mois, setMois] = useState("");
   const role = getVisiteur()?.role;
 
@@ -28,10 +29,13 @@ export default function Liste() {
 
   async function creer(e) {
     e.preventDefault();
+    setErreur(null);
+    setSucces(null);
     try {
       await FichesAPI.creer(mois);
       setMois("");
       charger(); // recharge la liste
+      setSucces(`Fiche ${mois} créée.`);
     } catch (err) {
       setErreur(err.message); // ex. 409 doublon du mois
     }
@@ -43,9 +47,12 @@ export default function Liste() {
     );
     if (!ok) return; // l'utilisateur a cliqué sur Annuler
 
+    setErreur(null);
+    setSucces(null);
     try {
       await FichesAPI.valider(id); // PUT /fiches/:id/valider (comptable)
       charger(); // recharge la liste
+      setSucces("Fiche validée.");
     } catch (err) {
       setErreur(err.message); // ex. 409 si la fiche n'est plus clôturée
     }
@@ -56,6 +63,7 @@ export default function Liste() {
       <h1>{role === "comptable" ? "Toutes les fiches" : "Mes fiches"}</h1>
 
       {erreur && <div className="banniere-erreur">{erreur}</div>}
+      {succes && <div className="banniere-succes">{succes}</div>}
 
       {role === "visiteur" && (
         <form className="ligne-form" onSubmit={creer}>

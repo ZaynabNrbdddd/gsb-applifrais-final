@@ -510,6 +510,15 @@ td .btn-valider {
   margin-top: 0.3rem;
 }
 
+.banniere-succes {
+  background: #e6f6ef;
+  color: #1d6b4a;
+  border: 1px solid #b7e2cf;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 12px 0;
+}
+
 /* ---------- téléphone ---------- */
 
 @media (max-width: 760px) {
