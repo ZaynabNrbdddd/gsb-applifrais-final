@@ -38,6 +38,11 @@ export default function Liste() {
   }
 
   async function valider(id) {
+    const ok = window.confirm(
+      "Valider cette fiche ? Elle sera mise en paiement et ne pourra plus être modifiée."
+    );
+    if (!ok) return; // l'utilisateur a cliqué sur Annuler
+
     try {
       await FichesAPI.valider(id); // PUT /fiches/:id/valider (comptable)
       charger(); // recharge la liste

@@ -44,8 +44,10 @@ export default function Detail() {
     charger();
   }, [id]); // recharge si l'id change
 
-  async function action(promesse) {
-    // factorise clôturer et valider
+  async function action(promesse, confirmation) {
+    // factorise clôturer, valider et la saisie des forfaits
+    if (confirmation && !window.confirm(confirmation)) return; // Annuler : on ne fait rien
+
     try {
       await promesse();
       charger(); // relit la fiche complète, nom du visiteur compris
@@ -67,7 +69,7 @@ export default function Detail() {
       codeType: code,
       quantite: Number(quantites[code]) || 0,
     }));
-    action(() => FichesAPI.forfait(id, lignes)); // PUT /fiches/:id/forfait, puis charger()
+    action(() => FichesAPI.forfait(id, lignes)); // PUT /fiches/:id/forfait, sans confirmation
   }
 
   function voirRecu(cle) {
@@ -170,7 +172,15 @@ export default function Detail() {
       </div>
 
       {fiche.etat === "CR" && role === "visiteur" && (
-        <button className="btn-grand" onClick={() => action(() => FichesAPI.cloturer(fiche._id))}>
+        <button
+          className="btn-grand"
+          onClick={() =>
+            action(
+              () => FichesAPI.cloturer(fiche._id),
+              `Clôturer la fiche ${fiche.mois} ? Vous ne pourrez plus ajouter ni modifier de frais.`
+            )
+          }
+        >
           Clôturer la fiche
         </button>
       )}
@@ -178,7 +188,12 @@ export default function Detail() {
       {fiche.etat === "CL" && role === "comptable" && (
         <button
           className="btn-valider btn-grand"
-          onClick={() => action(() => FichesAPI.valider(fiche._id))}
+          onClick={() =>
+            action(
+              () => FichesAPI.valider(fiche._id),
+              `Valider la fiche ${fiche.mois} de ${fiche.visiteur?.prenom} ${fiche.visiteur?.nom} ? Elle sera mise en paiement.`
+            )
+          }
         >
           Valider la fiche
         </button>
