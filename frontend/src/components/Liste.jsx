@@ -55,7 +55,8 @@ export default function Liste() {
       {role === "visiteur" && (
         <form className="ligne-form" onSubmit={creer}>
           <input
-            placeholder="2026-06"
+            type="month"
+            required
             value={mois}
             onChange={(e) => setMois(e.target.value)}
           />
