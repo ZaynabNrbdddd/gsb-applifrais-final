@@ -238,7 +238,14 @@ button:hover {
 
 .barre-droite a {
   font-weight: 600;
-  border-bottom: 2px solid var(--turquoise);
+  border-bottom: 2px solid transparent;
+  padding-bottom: 2px;
+}
+
+/* le lien de la page ouverte est souligné en turquoise */
+.barre-droite a.active,
+.barre-droite a:hover {
+  border-bottom-color: var(--turquoise);
 }
 
 .utilisateur {
@@ -519,6 +526,409 @@ td .btn-valider {
   margin: 12px 0;
 }
 
+/* ---------- éléments communs ajoutés (tableaux de bord, contrôle, suivi) ---------- */
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-danger {
+  background: var(--rouge);
+}
+
+.btn-danger:hover {
+  background: #a32020;
+}
+
+.btn-lien:disabled {
+  text-decoration: none;
+}
+
+.btn-lien-danger {
+  color: var(--rouge);
+}
+
+select {
+  font: inherit;
+  padding: 0.55rem 0.75rem;
+  border: 1.5px solid var(--bordure);
+  border-radius: 8px;
+  background: var(--blanc);
+  color: var(--texte);
+}
+
+.banniere-alerte {
+  background: var(--orange-fond);
+  color: #8a4a0c;
+  border-left: 4px solid var(--orange);
+  border-radius: 6px;
+  padding: 0.7rem 1rem;
+  margin: 0 0 1rem;
+}
+
+.pastille {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  margin-right: 0.4rem;
+  flex-shrink: 0;
+}
+
+.estompe {
+  opacity: 0.45;
+}
+
+.carte.vide {
+  text-align: center;
+  padding: 2rem;
+}
+
+.carte + .carte,
+.carte + .colonnes,
+section.carte {
+  margin-top: 1.25rem;
+}
+
+/* filtres et pagination des listes */
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.filtres input[type="search"] {
+  flex: 1 1 200px;
+}
+
+.filtres .btn-secondaire {
+  margin-left: auto;
+}
+
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.pagination div {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* indicateurs des tableaux de bord */
+.indicateurs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.indicateur {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  background: var(--blanc);
+  border: 2px solid var(--bordure);
+  border-left: 5px solid var(--violet);
+  border-radius: var(--rayon);
+  padding: 1rem 1.25rem;
+}
+
+.indicateur span {
+  color: var(--texte-doux);
+  font-size: 0.9rem;
+}
+
+.indicateur b {
+  font-size: 1.5rem;
+  color: var(--violet);
+  font-variant-numeric: tabular-nums;
+}
+
+.indicateur a {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* graphique des douze mois (barres empilées en CSS) */
+.graphique-barres {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  height: 220px;
+  padding-top: 0.5rem;
+  border-bottom: 1px solid var(--bordure);
+}
+
+.graphique-colonne {
+  flex: 1;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  position: relative;
+  padding-bottom: 1.4rem;
+}
+
+.graphique-pile {
+  width: 100%;
+  max-width: 42px;
+  display: flex;
+  flex-direction: column-reverse;
+  border-radius: 4px 4px 0 0;
+  overflow: hidden;
+}
+
+.graphique-pile span {
+  display: block;
+}
+
+.graphique-mois {
+  position: absolute;
+  bottom: 0;
+  font-size: 0.75rem;
+  color: var(--texte-doux);
+}
+
+.legende {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}
+
+.legende li {
+  display: flex;
+  align-items: center;
+}
+
+/* bandelette de répartition d'une fiche */
+.bandelette-barre {
+  display: flex;
+  height: 22px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--lilas);
+}
+
+.bandelette-barre span + span {
+  border-left: 2px solid var(--blanc);
+}
+
+.bandelette-detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.5rem 1rem;
+  margin: 0.75rem 0 0;
+}
+
+.bandelette-detail dt {
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}
+
+.bandelette-detail dd {
+  margin: 0 0 0 1.05rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* récapitulatif des montants */
+.recap {
+  margin: 1rem 0 0;
+  border-top: 1px solid #ebe5f5;
+  padding-top: 0.5rem;
+}
+
+.recap div {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.2rem 0;
+}
+
+.recap dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.recap-total {
+  font-weight: 700;
+  color: var(--violet);
+  border-top: 1px solid #ebe5f5;
+  margin-top: 0.3rem;
+  padding-top: 0.4rem !important;
+}
+
+/* bouton Enregistrer + mention « modifications non enregistrées » */
+.forfait-pied {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+/* dépenses hors forfait : état, motif, actions */
+.lignes li.ligne-hf {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.2rem;
+}
+
+.ligne-hf-haut {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ligne-hf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1rem;
+  font-size: 0.85rem;
+}
+
+.ligne-hf-actions:empty {
+  display: none;
+}
+
+.ligne-hf .ligne-form {
+  margin-top: 0.4rem;
+}
+
+.barree {
+  text-decoration: line-through;
+  color: var(--texte-doux);
+}
+
+.badge {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.1rem 0.55rem;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.badge-EA {
+  background: var(--lilas);
+  color: var(--violet);
+}
+
+.badge-VA {
+  background: #e6f6ef;
+  color: var(--vert);
+}
+
+.badge-RE {
+  background: var(--rouge-fond);
+  color: var(--rouge);
+}
+
+/* tableau de bord comptable : répartition par état, classement, campagne */
+.repartition,
+.classement {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.repartition li {
+  display: grid;
+  grid-template-columns: 130px 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0;
+}
+
+.repartition-barre {
+  height: 10px;
+  background: var(--lilas);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.repartition-barre span {
+  display: block;
+  height: 100%;
+  background: var(--violet-clair);
+}
+
+.classement {
+  counter-reset: rang;
+}
+
+.classement li {
+  counter-increment: rang;
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.4rem 0;
+}
+
+.classement li + li {
+  border-top: 1px dashed #ebe5f5;
+}
+
+.classement li > span:first-child::before {
+  content: counter(rang) ". ";
+  color: var(--violet);
+  font-weight: 700;
+}
+
+.campagne {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.campagne h2 {
+  margin-top: 0;
+}
+
+/* suivi des états d'une fiche (frise verticale) */
+.suivi {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 1rem;
+  border-left: 3px solid var(--bordure);
+}
+
+.suivi li {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.75rem;
+  padding: 0.4rem 0 0.4rem 0.5rem;
+}
+
+.suivi li::before {
+  content: "";
+  position: absolute;
+  left: -1.47rem;
+  top: 0.75rem;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--violet);
+  border: 2px solid var(--lilas);
+}
+
 /* ---------- téléphone ---------- */
 
 @media (max-width: 760px) {
@@ -557,6 +967,31 @@ td .btn-valider {
 
   .btn-grand {
     width: 100%;
+  }
+
+  .indicateurs {
+    grid-template-columns: 1fr;
+  }
+
+  .graphique-barres {
+    gap: 0.2rem;
+  }
+
+  .graphique-mois {
+    font-size: 0.6rem;
+  }
+
+  .repartition li {
+    grid-template-columns: 110px 1fr;
+  }
+
+  .repartition .nombre {
+    grid-column: 1 / -1;
+    text-align: left;
+  }
+
+  .filtres .btn-secondaire {
+    margin-left: 0;
   }
 
   .login {
