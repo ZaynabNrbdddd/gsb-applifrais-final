@@ -42,10 +42,33 @@ async function http(path, options = {}) {
 
   if (!res.ok) {
     const b = await res.json().catch(() => ({}));
-    throw new Error(b.error);
+    // erreur Zod : on affiche le premier message précis (ex. « Le libellé doit faire… »)
+    throw new Error(b.champs?.[0]?.message || b.error || `Erreur ${res.status}`);
   }
 
   return res.json();
+}
+
+// --- téléchargement d'un fichier (export CSV) : le jeton doit accompagner la requête ---
+async function telecharger(path, nomFichier) {
+  const res = await fetch(`${API_URL}${path}`, {
+    headers: { Authorization: `Bearer ${getToken()}` },
+  });
+  if (!res.ok) {
+    throw new Error(`Erreur ${res.status} lors de l'export`);
+  }
+
+  const lien = document.createElement("a");
+  lien.href = URL.createObjectURL(await res.blob());
+  lien.download = nomFichier;
+  lien.click();
+  URL.revokeObjectURL(lien.href);
+}
+
+// { etat: "CL", page: 2, recherche: "" } → "?etat=CL&page=2" (les valeurs vides sont ignorées)
+function versQuery(params = {}) {
+  const q = new URLSearchParams(Object.entries(params).filter(([, v]) => v !== "" && v != null));
+  return q.toString() ? `?${q}` : "";
 }
 
 // --- envoi d'un fichier (photo de reçu) ---
@@ -90,8 +113,28 @@ export const FichesAPI = {
   analyser: (id, fichier) => envoyerFichier(`/fiches/${id}/analyse`, fichier),
   justificatif: (id, cle) =>
     http(`/fiches/${id}/justificatif?cle=${encodeURIComponent(cle)}`),
+  courante: () => http("/fiches/courante"),
+  historique: (params) => http(`/fiches/historique${versQuery(params)}`),
+  exporter: (params) => telecharger(`/fiches/export.csv${versQuery(params)}`, "mes-fiches.csv"),
+  supprimerLigne: (id, ligneId) => http(`/fiches/${id}/lignes/${ligneId}`, { method: "DELETE" }),
+};
+
+export const ComptableAPI = {
+  lister: (params) => http(`/comptable/fiches${versQuery(params)}`),
+  exporter: (params) =>
+    telecharger(`/comptable/fiches/export.csv${versQuery(params)}`, "fiches-de-frais.csv"),
+  decider: (id, ligneId, decision, motif) =>
+    http(`/comptable/fiches/${id}/lignes/${ligneId}`, {
+      method: "PUT",
+      body: JSON.stringify({ decision, motif }),
+    }),
+  mettreEnPaiement: (id) => http(`/comptable/fiches/${id}/mettre-en-paiement`, { method: "PUT" }),
+  rembourser: (id) => http(`/comptable/fiches/${id}/rembourser`, { method: "PUT" }),
+  cloturerCampagne: () => http("/comptable/cloture-campagne", { method: "POST" }),
 };
 
 export const StatsAPI = {
   parType: () => http("/stats/par-type"),
+  visiteur: () => http("/stats/visiteur"),
+  comptable: () => http("/stats/comptable"),
 };

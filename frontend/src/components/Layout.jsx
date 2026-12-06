@@ -1,4 +1,4 @@
-import { Outlet, Link } from "react-router-dom";
+import { Outlet, Link, NavLink } from "react-router-dom";
 import { getVisiteur, logout } from "../services/api";
 
 export default function Layout() {
@@ -9,7 +9,12 @@ export default function Layout() {
       <header className="barre">
         <Link to="/" className="marque">GSB AppliFrais</Link>
         <nav className="barre-droite">
-          {v?.role === "comptable" && <Link to="/stats">Statistiques</Link>}
+          <NavLink to="/tableau-de-bord">Tableau de bord</NavLink>
+          {v?.role === "visiteur" && <NavLink to="/ma-fiche">Ma fiche du mois</NavLink>}
+          <NavLink to="/" end>
+            {v?.role === "comptable" ? "Fiches" : "Mes fiches"}
+          </NavLink>
+          {v?.role === "comptable" && <NavLink to="/stats">Statistiques</NavLink>}
           <span className="utilisateur">
             {v?.prenom} {v?.nom} · {v?.role}
           </span>
