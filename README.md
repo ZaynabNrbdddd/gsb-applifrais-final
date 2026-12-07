@@ -137,9 +137,9 @@ Pour tester le scan, une photo de ticket est fournie : [`docs/recu-exemple.jpg`]
 
 ### La démonstration en vidéo
 
-[![Voir la démonstration](docs/video-apercu.png)](docs/GSB-AppliFrais-demo.mp4)
+[![Voir la démonstration](docs/video-apercu.png)](https://youtu.be/GSS0yiEEEQ0)
 
-*Cliquer sur l'image pour lancer la vidéo (8 min 20, sous-titrée). Le détail de chaque écran est écrit juste en dessous.*
+*Cliquer sur l'image pour lancer la vidéo sur YouTube (8 min 20, sous-titrée). Le détail de chaque écran est écrit juste en dessous.*
 
 ### Écran par écran
 
